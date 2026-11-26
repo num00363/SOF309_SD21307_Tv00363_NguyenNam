@@ -1,54 +1,64 @@
 package com.poly.sof309.ui.tests;
 
 import com.poly.sof309.ui.pages.LoginPage;
-import org.junit.jupiter.api.*;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import java.time.Duration;
+import org.testng.Assert;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
 
 /**
  * =========================================================================
- * [Y4] KỊCH BẢN CHẠY SELENIUM TEST TRÊN TRÌNH DUYỆT THỰC TẾ
- * Hỗ trợ cả chế độ có giao diện (Local) và chế độ Headless (GitHub Actions).
+ * [Y4 - Tuần 3 & 4] KỊCH BẢN KIỂM THỬ ĐĂNG NHẬP VỚI SELENIUM POM + TESTNG
+ * Áp dụng:
+ *   - Page Object Model (LoginPage)
+ *   - TestNG Groups (groups = {"smoke", "auth"})
+ *   - Data-Driven Testing (@DataProvider)
  * =========================================================================
  */
-public class LoginTest {
-    private WebDriver driver;
-    private LoginPage loginPage;
-    private final String BASE_URL = "http://localhost:8080/login"; // URL web của sinh viên
+public class LoginTest extends BaseUiTest {
 
-    @BeforeEach
-    public void setUp() {
-        ChromeOptions options = new ChromeOptions();
-        // Kiểm tra nếu đang chạy trên CI/CD GitHub Actions thì tự bật Headless
-        if (Boolean.parseBoolean(System.getenv("CI"))) {
-            options.addArguments("--headless=new");
-            options.addArguments("--no-sandbox");
-            options.addArguments("--disable-dev-shm-usage");
-        }
-        
-        driver = new ChromeDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-        driver.manage().window().maximize();
-        loginPage = new LoginPage(driver);
+    @DataProvider(name = "loginAccounts")
+    public Object[][] getLoginAccounts() {
+        return new Object[][] {
+                {"admin",      "12345678", true,  "/admin/dashboard"},
+                {"staff",      "12345678", true,  "/pos"},
+                {"admin",      "wrongPass", false, "không chính xác"},
+                {"lockedUser", "12345678", false, "khóa tạm thời"},
+                {"unknownAcc", "12345678", false, "không chính xác"}
+        };
     }
 
-    @AfterEach
-    public void tearDown() {
-        if (driver != null) {
-            driver.quit();
+    @Test(
+            dataProvider = "loginAccounts",
+            groups = {"smoke", "auth"},
+            description = "Kiểm thử đăng nhập Admin/Staff bằng @DataProvider với nhiều bộ tài khoản"
+    )
+    public void testAdminStaffLoginDataDriven(String username, String password,
+                                              boolean expectedSuccess, String expectedMarker) {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.openAdminLogin(baseUrl);
+        loginPage.login(username, password);
+
+        if (expectedSuccess) {
+            Assert.assertTrue(loginPage.waitUrlContains(expectedMarker),
+                    "Đăng nhập hợp lệ phải điều hướng tới URL chứa: " + expectedMarker);
+        } else {
+            Assert.assertTrue(loginPage.isErrorDisplayed(),
+                    "Đăng nhập thất bại phải hiển thị popup lỗi SweetAlert2");
+            Assert.assertTrue(loginPage.getErrorMessage().contains(expectedMarker),
+                    "Nội dung lỗi phải chứa '" + expectedMarker + "' nhưng nhận được: " + loginPage.getErrorMessage());
         }
     }
 
-    @Test
-    @DisplayName("Test giao diện đăng nhập thành công")
-    @Disabled("Bỏ comment @Disabled khi đã khởi động web ở local để chạy thật")
-    public void testLoginSuccessUI() {
-        driver.get(BASE_URL);
-        loginPage.login("admin", "123");
-        Assertions.assertTrue(driver.getCurrentUrl().contains("/home") || driver.getCurrentUrl().contains("/dashboard"),
-                "Sau khi đăng nhập thành công phải chuyển về trang chủ");
+    @Test(
+            groups = {"smoke", "auth"},
+            description = "Kiểm thử đăng nhập Portal Khách hàng VIP thành công"
+    )
+    public void testCustomerPortalLoginSuccess() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.openCustomerLogin(baseUrl);
+        loginPage.login("khach_vip@gmail.com", "12345678");
+
+        Assert.assertTrue(loginPage.waitUrlContains("/home"),
+                "Khách hàng VIP đăng nhập đúng phải chuyển hướng tới /home");
     }
 }
-

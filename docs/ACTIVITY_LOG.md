@@ -173,6 +173,34 @@
 
 ---
 
+### GIAI ĐOẠN 9: RÀ SOÁT TUẦN 1-2 & HOÀN THIỆN TUẦN 3 - SELENIUM PAGE OBJECT MODEL (NGÀY 26/11/2026)
+
+- **Nhiệm vụ:**
+  1. Vá nốt lỗi `BUG-SQL-04` trong `SanPhamController.java` (xóa liên đới `CHI_TIET_TOPPING_GIO_HANG` và `CHI_TIET_GIO_HANG` trong Transaction xóa cứng sản phẩm).
+  2. Nâng cấp toàn bộ tài liệu Tuần 1-2 (`TEST_CASES.md`, `BUG_REPORT.md`, `FIXED_BUGS.md`, `01_test_design_ai.md`, `02_junit_script_ai.md`) bổ sung đầy đủ các cột truy vết: File sửa lỗi, Dòng gây lỗi, Vai trò đảm nhận, Phần cốt lõi gây bug, Đã fix ở dòng số mấy & fix ra sao.
+  3. Xây dựng khung Selenium Page Object Model (POM) chuẩn cho TEA POS: `BasePage`, `LoginPage`, `RegisterPage`, `ProductPage`, `DriverManager`, `TestWebServer`.
+
+---
+
+### GIAI ĐOẠN 10: HOÀN THIỆN TUẦN 4 - TESTNG DATA-DRIVEN, GROUPS & LISTENER (NGÀY 26/11/2026)
+
+- **Nhiệm vụ:**
+  1. Nâng cấp `pom.xml` hỗ trợ song song JUnit 5 (Tuần 2) và TestNG + Selenium 4 (`testng` profile).
+  2. Xây dựng `TestListener` (`ITestListener`) tự động chụp ảnh màn hình lưu vào `screenshots/` khi có test fail.
+  3. Viết `LoginTest` (`@DataProvider` 5 tài khoản + Customer Portal), `RegisterTest` (`@DataProvider` 4 ca biên), `CrudTest` (`groups = "smoke"/"regression"`, `dependsOnMethods`: View → Create → Edit → Delete) và file điều phối `testng.xml`.
+  4. Ghi nhận nhật ký AI Tuần 3-4 tại `docs/ai-logs/03_selenium_pom_ai.md`.
+
+---
+
+### GIAI ĐOẠN 11: HOÀN THIỆN TUẦN 5 - CI/CD GITHUB ACTIONS & AI DEBUG LOGS (NGÀY 26/11/2026)
+
+- **Nhiệm vụ:**
+  1. Nâng cấp `.github/workflows/test.yml` chạy tuần tự Unit Test JUnit 5, TestNG Smoke Suite (`-Dgroups=smoke`) và Full TestNG Regression Suite (`-Ptestng`) trên `ubuntu-latest` với Chrome Headless (`CI=true`), upload báo cáo và `screenshots/` lên Artifacts (`test-execution-results`).
+  2. Ghi nhận minh chứng Debug và cấu hình CI/CD tại `docs/ai-logs/04_debug_logs_ai.md` và `docs/ai-logs/05_github_actions_ai.md`.
+  3. Chuẩn hóa `README.md` đúng theo cấu trúc mẫu của Giảng viên (`tqbinh1268/SOF309-Kiem-Thu-Nang-Cao-Cung-AI`).
+
+---
+
 ## 3. TỔNG KẾT TRẠNG THÁI DỰ ÁN
 
 - **Chất lượng mã nguồn:** Ổn định, phân tầng rõ ràng, tuân thủ mô hình MVC (Model - View - Controller).

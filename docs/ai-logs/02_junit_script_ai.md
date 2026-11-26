@@ -101,3 +101,13 @@ Mô hình **Gemini 3.8 Flash** đã tự động phân tích đặc tả nghiệ
    [INFO] ------------------------------------------------------------------------
    ```
    $\rightarrow$ Đạt **100% Pass** cho toàn bộ 83 Unit Tests.
+
+---
+
+## 5. Bảng Truy Vết Lỗi Unit Test & Sửa Lỗi Tuần 2
+
+| Mã Lỗi | File Sửa Lỗi | Dòng Gây Lỗi | Vai Trò Đảm Nhận | Phần Cốt Lõi Gây Bug | Đã Fix Ở Dòng & Cách Fix |
+|:---|:---|:---:|:---|:---|:---|
+| **BUG-TEST-01** | `src/test/java/com/poly/sof309/controllers/AuthControllerTest.java` | Dòng 69 | Bảng `@CsvSource` của `TC_AUTH_VAL_02` kiểm tra biên form Đăng ký | Khi SĐT là rỗng `''`, `validateRegisterInput()` trả về `false` ngay tại bước kiểm tra SĐT; đặt `confirmPassword = 'Pass@1234'` gây hiểu nhầm rằng confirmPassword tham gia vào assert | **Dòng 69-71:** Đổi `'Pass@1234'` thành `'N/A'` và thêm comment giải thích luồng thoát sớm |
+| **BUG-TEST-02** | `src/test/java/com/poly/sof309/controllers/SampleControllerTest.java` | Dòng 21 & 39 | Unit Test mẫu kiểm tra luồng đăng nhập cơ bản (`TC_AUTH_01`, `TC_AUTH_02`) | Hardcode mật khẩu `"123"` (3 ký tự) kỳ vọng `assertTrue`, mâu thuẫn quy tắc tối thiểu 6 ký tự của `AuthControllerTest.validateLoginInput()` | **Dòng 19-22 & 39-41:** Đổi `"123"` thành `"123456"` trong cả `testLoginSuccess()` và `authenticate()` |
+| **AI-DATA-FIX-01** | `src/test/java/com/poly/sof309/controllers/AuthControllerTest.java` | Dòng 74 | Ca kiểm thử đầu số điện thoại Việt Nam không hợp lệ trong `TC_AUTH_VAL_02` | AI sinh đầu số `0801234567` với kỳ vọng `false`, nhưng theo quy hoạch Việt Nam đầu số `08x` (081, 082, 083, 086, 088) là hợp lệ | **Dòng 74:** Đổi sang `'0101234567'` (đầu số `01` cũ đã thu hồi) để khớp regex `^0[35789][0-9]{8}$` |

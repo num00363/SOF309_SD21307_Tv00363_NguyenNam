@@ -205,12 +205,21 @@ public class SanPhamController extends HttpServlet {
             }
         } else {
             boolean hardSuccess = false;
+            // SỬA LỖI BUG-SQL-04: Xóa liên đới giỏ hàng tránh vi phạm khóa ngoại FK
+            String deleteCartTopSql = "DELETE FROM CHI_TIET_TOPPING_GIO_HANG WHERE ma_ctgh IN (SELECT ma_ctgh FROM CHI_TIET_GIO_HANG WHERE ma_sp = ?)";
+            String deleteCartSql = "DELETE FROM CHI_TIET_GIO_HANG WHERE ma_sp = ?";
             String deletePricesSql = "DELETE FROM SAN_PHAM_KICH_CO WHERE ma_sp = ?";
             String deleteSpSql = "DELETE FROM SAN_PHAM WHERE ma_sp = ?";
             try (Connection conn = DBConnect.getConnection()) {
                 conn.setAutoCommit(false);
-                try (PreparedStatement ps1 = conn.prepareStatement(deletePricesSql);
+                try (PreparedStatement psCartTop = conn.prepareStatement(deleteCartTopSql);
+                     PreparedStatement psCart = conn.prepareStatement(deleteCartSql);
+                     PreparedStatement ps1 = conn.prepareStatement(deletePricesSql);
                      PreparedStatement ps2 = conn.prepareStatement(deleteSpSql)) {
+                    psCartTop.setString(1, id);
+                    psCartTop.executeUpdate();
+                    psCart.setString(1, id);
+                    psCart.executeUpdate();
                     ps1.setString(1, id);
                     ps1.executeUpdate();
                     ps2.setString(1, id);

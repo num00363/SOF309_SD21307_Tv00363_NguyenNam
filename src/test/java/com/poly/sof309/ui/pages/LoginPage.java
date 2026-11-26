@@ -5,36 +5,45 @@ import org.openqa.selenium.WebDriver;
 
 /**
  * =========================================================================
- * [Y4] MẪU PAGE OBJECT MODEL (POM) CHO TRANG ĐĂNG NHẬP
- * Class này chỉ quản lý các phần tử (Locator) và hành động trên trang Web.
+ * [Y4 - Tuần 3] PAGE OBJECT MODEL (POM) CHO MÀN HÌNH ĐĂNG NHẬP TEA POS
+ * Locator khớp chính xác với views/auth/login_admin.jsp (/login)
+ * và views/auth/login_customer.jsp (/customer/login).
  * =========================================================================
  */
-public class LoginPage {
-    private WebDriver driver;
+public class LoginPage extends BasePage {
 
-    // 1. Định nghĩa các Locator trên trang đăng nhập của web cá nhân
-    private By txtUsername = By.id("username");
-    private By txtPassword = By.id("password");
-    private By btnLogin = By.xpath("//button[@type='submit']");
-    private By lblErrorMessage = By.id("error-message");
+    private final By txtUsername = By.name("username");
+    private final By txtPassword = By.name("password");
+    private final By btnLogin = By.xpath("//button[@type='submit']");
+    private final By swalTitle = By.cssSelector(".swal2-title");
+    private final By swalErrorMessage = By.cssSelector(".swal2-html-container");
+    private final By swalConfirmBtn = By.cssSelector(".swal2-confirm");
+    private final By alertSuccess = By.cssSelector(".alert-success");
 
     public LoginPage(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
     }
 
-    // 2. Các hành động nghiệp vụ
+    public void openAdminLogin(String baseUrl) {
+        driver.get(baseUrl + "/login");
+        waitVisible(txtUsername);
+    }
+
+    public void openCustomerLogin(String baseUrl) {
+        driver.get(baseUrl + "/customer/login");
+        waitVisible(txtUsername);
+    }
+
     public void enterUsername(String username) {
-        driver.findElement(txtUsername).clear();
-        driver.findElement(txtUsername).sendKeys(username);
+        type(txtUsername, username);
     }
 
     public void enterPassword(String password) {
-        driver.findElement(txtPassword).clear();
-        driver.findElement(txtPassword).sendKeys(password);
+        type(txtPassword, password);
     }
 
     public void clickLogin() {
-        driver.findElement(btnLogin).click();
+        click(btnLogin);
     }
 
     public void login(String username, String password) {
@@ -43,8 +52,23 @@ public class LoginPage {
         clickLogin();
     }
 
+    public boolean isErrorDisplayed() {
+        return isDisplayed(swalErrorMessage);
+    }
+
+    public String getErrorTitle() {
+        return getText(swalTitle);
+    }
+
     public String getErrorMessage() {
-        return driver.findElement(lblErrorMessage).getText();
+        return getText(swalErrorMessage);
+    }
+
+    public void dismissAlert() {
+        click(swalConfirmBtn);
+    }
+
+    public String getSuccessMessage() {
+        return getText(alertSuccess);
     }
 }
-
