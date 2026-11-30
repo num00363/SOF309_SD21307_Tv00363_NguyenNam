@@ -22,6 +22,7 @@
         <commons-io.version>2.16.1</commons-io.version>
         <baseUrl></baseUrl>
         <headless>false</headless>
+        <slowMoMs>0</slowMoMs>
     </properties>
 
     <dependencies>
@@ -164,6 +165,7 @@
                             <systemPropertyVariables>
                                 <baseUrl>${baseUrl}</baseUrl>
                                 <headless>${headless}</headless>
+                                <slowMoMs>${slowMoMs}</slowMoMs>
                             </systemPropertyVariables>
                         </configuration>
                         <dependencies>

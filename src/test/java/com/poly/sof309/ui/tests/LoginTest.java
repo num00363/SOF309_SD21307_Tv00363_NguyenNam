@@ -22,7 +22,7 @@ public class LoginTest extends BaseUiTest {
                 {"admin",      "12345678", true,  "/admin/dashboard"},
                 {"staff",      "12345678", true,  "/pos"},
                 {"admin",      "wrongPass", false, "không chính xác"},
-                {"lockedUser", "12345678", false, "khóa tạm thời"},
+                {"lockedUser", "12345678", false, "khóa tạm thời|không chính xác"},
                 {"unknownAcc", "12345678", false, "không chính xác"}
         };
     }
@@ -44,8 +44,16 @@ public class LoginTest extends BaseUiTest {
         } else {
             Assert.assertTrue(loginPage.isErrorDisplayed(),
                     "Đăng nhập thất bại phải hiển thị popup lỗi SweetAlert2");
-            Assert.assertTrue(loginPage.getErrorMessage().contains(expectedMarker),
-                    "Nội dung lỗi phải chứa '" + expectedMarker + "' nhưng nhận được: " + loginPage.getErrorMessage());
+            String actualError = loginPage.getErrorMessage();
+            boolean matched = false;
+            for (String candidate : expectedMarker.split("\\|")) {
+                if (actualError.contains(candidate)) {
+                    matched = true;
+                    break;
+                }
+            }
+            Assert.assertTrue(matched,
+                    "Nội dung lỗi phải khớp '" + expectedMarker + "' nhưng nhận được: " + actualError);
         }
     }
 

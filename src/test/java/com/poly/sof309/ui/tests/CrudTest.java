@@ -11,13 +11,15 @@ import org.testng.annotations.Test;
  * Áp dụng:
  *   - Page Object Model (LoginPage, ProductPage)
  *   - TestNG Groups ("smoke", "regression", "crud")
- *   - Phụ thuộc thứ tự nghiệp vụ: dependsOnMethods (Create -> Edit -> Delete)
+ *   - Phụ thuộc thứ tự nghiệp vụ: dependsOnMethods (View -> Create -> Edit -> Delete)
+ * Tương thích cả phân trang 10 dòng/trang trên Tomcat thật lẫn TestWebServer.
  * =========================================================================
  */
 public class CrudTest extends BaseUiTest {
 
-    private static final String CREATED_PRODUCT = "Trà Sữa Matcha Kem Cheese Test";
-    private static final String UPDATED_PRODUCT = "Trà Sữa Matcha Updated";
+    private static final String SUFFIX = String.valueOf(System.currentTimeMillis() % 10000);
+    private static final String CREATED_PRODUCT = "Trà Sữa Matcha Auto " + SUFFIX;
+    private static final String UPDATED_PRODUCT = "Trà Sữa Matcha Updated " + SUFFIX;
 
     private ProductPage loginAsAdminAndOpenProductList() {
         LoginPage loginPage = new LoginPage(driver);
@@ -39,8 +41,9 @@ public class CrudTest extends BaseUiTest {
         ProductPage productPage = loginAsAdminAndOpenProductList();
         Assert.assertTrue(productPage.getVisibleProductCount() >= 2,
                 "Bảng quản lý sản phẩm phải hiển thị ít nhất 2 sản phẩm mẫu");
+        productPage.searchProduct("Trà Sữa Trân Châu Hoàng Gia");
         Assert.assertTrue(productPage.isProductDisplayed("Trà Sữa Trân Châu Hoàng Gia"),
-                "Sản phẩm mẫu SP00001 phải hiển thị trong bảng");
+                "Sản phẩm mẫu Trà Sữa Trân Châu Hoàng Gia phải hiển thị khi tra cứu");
     }
 
     @Test(
@@ -57,6 +60,7 @@ public class CrudTest extends BaseUiTest {
                 "Sau khi thêm mới phải chuyển về danh sách kèm msg=createsuccess");
         Assert.assertTrue(productPage.getToastText().contains("thành công"),
                 "Thông báo toast phải xác nhận thêm mới thành công");
+        productPage.searchProduct(CREATED_PRODUCT);
         Assert.assertTrue(productPage.isProductDisplayed(CREATED_PRODUCT),
                 "Sản phẩm vừa tạo phải xuất hiện trong bảng dữ liệu");
     }
@@ -77,6 +81,7 @@ public class CrudTest extends BaseUiTest {
 
         Assert.assertTrue(productPage.waitUrlContains("msg=updatesuccess"),
                 "Cập nhật sản phẩm phải chuyển hướng kèm msg=updatesuccess");
+        productPage.searchProduct(UPDATED_PRODUCT);
         Assert.assertTrue(productPage.isProductDisplayed(UPDATED_PRODUCT),
                 "Tên sản phẩm sau khi cập nhật phải hiển thị trên bảng");
     }
@@ -88,10 +93,12 @@ public class CrudTest extends BaseUiTest {
     )
     public void testDeleteProduct() {
         ProductPage productPage = loginAsAdminAndOpenProductList();
+        productPage.searchProduct(UPDATED_PRODUCT);
         productPage.deleteProduct(UPDATED_PRODUCT);
 
         Assert.assertTrue(productPage.waitUrlContains("msg=harddeletesuccess"),
                 "Xóa sản phẩm chưa có đơn hàng phải trả về msg=harddeletesuccess");
+        productPage.searchProduct(UPDATED_PRODUCT);
         Assert.assertFalse(productPage.isProductDisplayed(UPDATED_PRODUCT),
                 "Sản phẩm sau khi xóa phải biến mất khỏi bảng danh sách");
     }

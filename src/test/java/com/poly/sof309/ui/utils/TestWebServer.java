@@ -49,6 +49,7 @@ public final class TestWebServer {
             server.createContext("/login", TestWebServer::handleAdminLogin);
             server.createContext("/customer/login", TestWebServer::handleCustomerLogin);
             server.createContext("/register", TestWebServer::handleRegister);
+            server.createContext("/verify-otp", TestWebServer::handleVerifyOtp);
             server.createContext("/admin/dashboard", TestWebServer::handleAdminDashboard);
             server.createContext("/pos", TestWebServer::handlePosPage);
             server.createContext("/home", TestWebServer::handleHomePage);
@@ -161,10 +162,18 @@ public final class TestWebServer {
                 return;
             }
             REGISTERED_PHONES.put(sdt, email);
-            redirect(ex, "/customer/login?registered=true");
+            redirect(ex, "/verify-otp?type=activation");
             return;
         }
         sendHtml(ex, 200, renderRegisterPage("", ""));
+    }
+
+    private static void handleVerifyOtp(HttpExchange ex) throws IOException {
+        sendHtml(ex, 200, wrapPage("TEA POS - Xác Thực OTP Kích Hoạt",
+                "<div class='auth-card'><h4>XÁC THỰC MÃ OTP</h4>"
+                        + "<div class='alert-success'>Đăng ký bước đầu thành công! Vui lòng kiểm tra email để nhập mã OTP kích hoạt.</div>"
+                        + "<input type='text' name='otp' placeholder='Nhập mã OTP 6 số...'>"
+                        + "<button type='button'>XÁC NHẬN KÍCH HOẠT</button></div>"));
     }
 
     private static void handleAdminDashboard(HttpExchange ex) throws IOException {
@@ -381,9 +390,21 @@ public final class TestWebServer {
 
     private static String wrapPage(String title, String body) {
         return "<!DOCTYPE html><html lang='vi'><head><meta charset='UTF-8'><title>" + esc(title) + "</title>"
-                + "<style>body{font-family:Arial,sans-serif;padding:20px;background:#f8fafc}"
-                + ".swal2-container{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:9999}"
-                + ".swal2-popup{background:#fff;padding:24px;border-radius:12px;min-width:320px;box-shadow:0 10px 25px rgba(0,0,0,.2)}</style>"
+                + "<style>"
+                + "body{font-family:'Segoe UI',Arial,sans-serif;padding:32px;background:#f1f5f9;color:#0f172a;margin:0}"
+                + ".auth-card,.register-card,body>div:not(.swal2-container){max-width:780px;margin:24px auto;background:#fff;padding:28px;border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.08);border:1px solid #e2e8f0}"
+                + ".auth-card,.register-card{max-width:440px}"
+                + "h2,h3,h4{color:#059669;margin-top:0}"
+                + "input[type=text],input[type=password],input[type=email],input[type=number],select,textarea{width:100%;box-sizing:border-box;padding:10px 12px;margin:8px 0 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}"
+                + "button,.btn{display:inline-block;padding:10px 16px;border-radius:8px;border:none;background:#059669;color:#fff;font-weight:600;cursor:pointer;text-decoration:none;font-size:14px;margin:4px 4px 4px 0}"
+                + ".btn-action-edit{background:#0284c7}.btn-action-delete{background:#dc2626}"
+                + ".alert-success{background:#dcfce7;color:#166534;padding:10px 14px;border-radius:8px;margin-bottom:12px;font-weight:600}"
+                + "#toastMessage{color:#059669;font-weight:700;margin:8px 0}"
+                + "table{width:100%;border-collapse:collapse;margin-top:14px}td,th{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left}"
+                + ".swal2-container{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9999}"
+                + ".swal2-popup{background:#fff;padding:24px;border-radius:12px;min-width:340px;max-width:440px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.2)}"
+                + ".swal2-cancel{background:#64748b}"
+                + "</style>"
                 + "<script>"
                 + "window.Swal = { fire: function(cfg, onConfirm) {"
                 + "  var old = document.querySelector('.swal2-container'); if(old) old.remove();"

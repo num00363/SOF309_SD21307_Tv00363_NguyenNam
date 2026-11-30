@@ -2,9 +2,9 @@
 **Dự án:** Hệ Thống Quản Lý & Bán Hàng Trà Sữa TEA POS  
 **Phân loại:** Giao diện (UI), Cơ sở dữ liệu (SQL), Mã nguồn Backend (Code), An toàn thông tin (Security), Unit Test (JUnit 5)  
 **Tiêu chuẩn:** IEEE 829 Standard for Software Test Documentation  
-**Phiên bản:** 2.0.0 (Cập nhật rà soát & bổ sung truy vết sửa lỗi chi tiết Tuần 1-2)  
-**Tổng số Test Cases:** 27 Ca kiểm thử chuyên sâu  
-**Kết quả phát hiện ban đầu:** 10 PASS | 17 FAIL (Phát hiện 17 khiếm khuyết: 15 lỗi đã vá triệt để, 2 lỗi Backlog khuyến nghị)  
+**Phiên bản:** 3.0.0 (Bổ sung bảng ánh xạ chi tiết 83 Unit Test JUnit 5 & 14 Selenium UI TestNG)  
+**Tổng số Test Cases:** 27 Ca Kiểm Thử Nghiệp Vụ/Audit + 83 Unit Test JUnit 5 + 14 Selenium UI TestNG (**Tổng 124 ca**)  
+**Kết quả Automation hiện tại:** **83/83 JUnit 5 PASS (100%)** | **14/14 Selenium UI TestNG PASS (100%)** | **17/19 Bug ID đã vá triệt để** (2 Backlog)  
 
 ---
 
@@ -70,15 +70,72 @@
 
 ---
 
-## 6. TỔNG HỢP VÀ THỐNG KÊ KẾT QUẢ KIỂM THỬ
+## 6. BẢNG ÁNH XẠ UNIT TEST TỰ ĐỘNG JUNIT 5 (TUẦN 2 - Y3 | 83 CA PASS)
 
-| Phân Hệ Kiểm Thử | Tổng Số TC | PASS Ban Đầu | FAIL Phát Hiện Bug | Đã Khắc Phục & Verify | Backlog Khuyến Nghị |
-|:---|:---:|:---:|:---:|:---:|:---:|
-| 1. Cơ Sở Dữ Liệu (SQL) | 06 | 02 | 04 | 04 / 04 (`BUG-SQL-01..04`) | 00 |
-| 2. Backend & Mã Nguồn (Code) | 08 | 02 | 06 | 04 / 06 (`BUG-CODE-01..05` gộp 4+2, kiểm tra chi tiết) | 02 (`BUG-CODE-06`, `BUG-UI-04` bên Security) |
-| 3. Giao Diện (UI/UX Portal & POS) | 07 | 03 | 04 | 04 / 04 (`BUG-UI-01..03, 05`) | 00 |
-| 4. An Toàn Thông Tin (Security) | 04 | 01 | 03 | 02 / 03 (`BUG-CODE-07, 08`) | 01 (`BUG-UI-04`) |
-| 5. Unit Test Audit (Tuần 2) | 02 | 00 | 02 | 02 / 02 (`BUG-TEST-01, 02`) | 00 |
-| **TỔNG CỘNG HỆ THỐNG** | **27** | **08** | **19 (tương ứng 17 Bug ID)** | **15 Bug ID đã sửa triệt để** | **2 Bug ID (`BUG-CODE-06`, `BUG-UI-04`)** |
+> *Chạy bằng lệnh `mvn test -Dtest=*ControllerTest` — toàn bộ 83 ca nằm trong `src/test/java/com/poly/sof309/controllers/`.*
 
-> *Ghi chú thống kê:* Trong bảng Backend, `BUG-CODE-01` & `BUG-CODE-05` nằm ở cùng `DonHangServiceImpl.java` nhưng ứng với 2 Test Case riêng (`TC-CODE-01` và `TC-CODE-05`). Tổng 27 Test Cases phát hiện 17 mã Bug duy nhất (`BUG-SQL-01..04`, `BUG-CODE-01..08`, `BUG-UI-01..05`, `BUG-TEST-01..02`), trong đó **15 bug đã được vá trực tiếp trong mã nguồn** và **2 bug kiến trúc (`BUG-CODE-06`, `BUG-UI-04`) ghi nhận ở Backlog khuyến nghị**.
+| Mã Nhóm TC | File Test & Dòng | Tên Hàm Test | Kỹ Thuật JUnit 5 | Số Ca | Dữ Liệu & Nghiệp Vụ Kiểm Thử | Kết Quả Kỳ Vọng (Expected) | Kết Quả |
+|:---|:---|:---|:---|:---:|:---|:---|:---:|
+| **TC_AUTH_VAL_01** | `AuthControllerTest.java` *(Dòng 61)* | `testLoginInputValidation` | `@ParameterizedTest` + `@CsvSource` | 10 | Username rỗng/trắng/`<3`/`>30` ký tự, pass rỗng/`<6` ký tự, user hợp lệ (`admin`, `staff01`, `0909999999`) | Trả `false` cho 7 biên lỗi, `true` cho 3 ca hợp lệ | **PASS (10/10)** |
+| **TC_AUTH_VAL_02** | `AuthControllerTest.java` *(Dòng 81)* | `testRegisterValidation` | `@ParameterizedTest` + `@CsvSource` | 8 | SĐT rỗng (`N/A` confirm - `BUG-TEST-01`), SĐT 9/11 số, đầu số `01`, chứa chữ, pass `<6`, confirm lệch, hợp lệ | Trả `false` cho 7 ca biên sai, `true` cho `0901234567` | **PASS (8/8)** |
+| **TC_AUTH_VAL_03** | `AuthControllerTest.java` *(Dòng 93)* | `testSaltedPasswordHashing` | `@ParameterizedTest` + `@CsvSource` | 3 | Mật khẩu + Salt với `SecurityUtil.hashWithSalt()` & `checkPassword()` | Chuỗi SHA-256 dài 64 ký tự hex, tất định, sai pass trả `false` | **PASS (3/3)** |
+| **TC_AUTH_EX_01** | `AuthControllerTest.java` *(Dòng 113)* | `testRegisterDuplicatePhoneThrowsException` | `assertThrows()` | 1 | Đăng ký SĐT đã tồn tại `0909999999` | Ném `IllegalArgumentException` chứa `"Số điện thoại đã tồn tại"` | **PASS** |
+| **TC_AUTH_EX_02** | `AuthControllerTest.java` *(Dòng 126)* | `testAccountLockoutThrowsSecurityException` | `assertThrows()` | 1 | Đăng nhập sai 5 lần liên tiếp cho `admin`, thử lần 6 | Ném `SecurityException` chứa `"Tài khoản bị tạm khóa"` | **PASS** |
+| **TC_AUTH_EX_03** | `AuthControllerTest.java` *(Dòng 147)* | `testNullAuthenticationParametersThrowsException` | `assertThrows()` | 1 | Truyền `username = null` và `password = null` | Ném `IllegalArgumentException` cho cả 2 trường hợp null | **PASS** |
+| **TC_AUTH_TIME_01** | `AuthControllerTest.java` *(Dòng 164)* | `testPasswordHashingPerformanceWithinTimeout` | `@Timeout(2s)` | 1 | Băm 1.000 mật khẩu liên tiếp bằng `SecurityUtil` | Hoàn thành dưới 2 giây, không trả `null` | **PASS** |
+| **TC_AUTH_TIME_02** | `AuthControllerTest.java` *(Dòng 174)* | `testAuthenticationProcessingWithinTimeout` | `@Timeout(2s)` | 1 | Kiểm tra validation 500 lượt đăng nhập | Hoàn thành dưới 2 giây | **PASS** |
+| **TC_PROD_VAL_01** | `ProductControllerTest.java` *(Dòng 60)* | `testProductPriceBoundary` | `@ParameterizedTest` + `@CsvSource` | 8 | Giá `-10000`, `-1`, `0`, `1000`, `35000`, `150000`, `5000000`, `50000000` | Chỉ hợp lệ trong khoảng `1.000đ` – `20.000.000đ` | **PASS (8/8)** |
+| **TC_PROD_VAL_02** | `ProductControllerTest.java` *(Dòng 76)* | `testProductNameAndCategoryValidation` | `@ParameterizedTest` + `@CsvSource` | 7 | Tên rỗng/trắng/`<2` ký tự, mã danh mục `<= 0`, món hợp lệ | Chặn tên ngắn/trống và mã danh mục `<= 0` | **PASS (7/7)** |
+| **TC_PROD_VAL_03** | `ProductControllerTest.java` *(Dòng 91)* | `testProductStockBoundary` | `@ParameterizedTest` + `@CsvSource` | 6 | Tồn kho `-5`, `-1`, `0`, `1`, `500`, `99999` | Chỉ hợp lệ khi tồn kho `>= 0` | **PASS (6/6)** |
+| **TC_PROD_EX_01** | `ProductControllerTest.java` *(Dòng 102)* | `testAddProductWithNegativePriceThrowsException` | `assertThrows()` | 1 | Thêm món giá `-25.000đ` | Ném `IllegalArgumentException` (`"Đơn giá sản phẩm phải lớn hơn 0"`) | **PASS** |
+| **TC_PROD_EX_02** | `ProductControllerTest.java` *(Dòng 112)* | `testAddDuplicateProductNameThrowsException` | `assertThrows()` | 1 | Thêm món trùng tên `"Cà Phê Muối Biển"` | Ném `IllegalArgumentException` (`"Tên món đã tồn tại"`) | **PASS** |
+| **TC_PROD_EX_03** | `ProductControllerTest.java` *(Dòng 124)* | `testDeleteProductWithActiveCartConflictThrowsException` | `assertThrows()` | 1 | Xóa `SP00001` khi chưa dọn khóa ngoại giỏ hàng (`BUG-SQL-04`) | Ném `IllegalStateException` (`"Ràng buộc khóa ngoại trong giỏ hàng"`) | **PASS** |
+| **TC_PROD_TIME_01** | `ProductControllerTest.java` *(Dòng 142)* | `testSearchProductPerformanceWithinTimeout` | `@Timeout(2s)` | 1 | Lọc tìm kiếm trên danh sách 10.000 sản phẩm | Hoàn thành dưới 2 giây | **PASS** |
+| **TC_CART_VAL_01** | `CartControllerTest.java` *(Dòng 42)* | `testCartItemQuantityBoundary` | `@ParameterizedTest` + `@CsvSource` | 7 | Số lượng `-1`, `0`, `1`, `2`, `50`, `99`, `100` | Chỉ hợp lệ trong biên `1..99` ly | **PASS (7/7)** |
+| **TC_CART_VAL_02** | `CartControllerTest.java` *(Dòng 56)* | `testCalculateCartItemSubtotal` | `@ParameterizedTest` + `@CsvSource` | 5 | Đơn giá + Phụ thu Size + Topping × Số lượng | Tính tổng tiền chính xác tuyệt đối | **PASS (5/5)** |
+| **TC_CART_EX_01** | `CartControllerTest.java` *(Dòng 68)* | `testUpdateCartNegativeQuantityThrowsException` | `assertThrows()` | 1 | Cập nhật số lượng `SP00001` thành `-3` | Ném `IllegalArgumentException` (`"Số lượng phải lớn hơn 0"`) | **PASS** |
+| **TC_CART_EX_02** | `CartControllerTest.java` *(Dòng 78)* | `testCheckoutEmptyCartThrowsException` | `assertThrows()` | 1 | Thanh toán khi giỏ có `0` món | Ném `IllegalStateException` (`"Giỏ hàng rỗng"`) | **PASS** |
+| **TC_CART_EX_03** | `CartControllerTest.java` *(Dòng 88)* | `testPriceTamperingDetectionThrowsSecurityException` | `assertThrows()` | 1 | Client sửa `tongPhaiTra` thành `0đ` so với `75.000đ` (`BUG-CODE-02`) | Ném `SecurityException` (`"Phát hiện bất thường về giá tiền"`) | **PASS** |
+| **TC_CART_TIME_01** | `CartControllerTest.java` *(Dòng 106)* | `testPosCalculationPerformanceWithinTimeout` | `@Timeout(2s)` | 1 | Tính bill 100 món kèm phụ thu size & topping | Hoàn thành dưới 2 giây, tổng `4.500.000đ` | **PASS** |
+| **TC_VOUCHER_VAL_01** | `VoucherControllerTest.java` *(Dòng 40)* | `testPercentageDiscountCalculation` | `@ParameterizedTest` + `@CsvSource` | 5 | Tính giảm `%` có chặn trần (Max Cap) với các mốc `0đ`–`500k` | Không vượt mức giảm tối đa `maxDiscount` | **PASS (5/5)** |
+| **TC_VOUCHER_VAL_02** | `VoucherControllerTest.java` *(Dòng 54)* | `testMinimumOrderCondition` | `@ParameterizedTest` + `@CsvSource` | 5 | So sánh tổng bill `99k`, `100k`, `101k`, `0đ`, `150k` với `minRequired` | Đạt khi `billAmount >= minRequired` | **PASS (5/5)** |
+| **TC_VOUCHER_EX_01** | `VoucherControllerTest.java` *(Dòng 65)* | `testInvalidDiscountPercentThrowsException` | `assertThrows()` | 1 | Phần trăm giảm `-5%` và `105%` | Ném `IllegalArgumentException` | **PASS** |
+| **TC_VOUCHER_EX_02** | `VoucherControllerTest.java` *(Dòng 77)* | `testExpiredVoucherThrowsException` | `assertThrows()` | 1 | Áp dụng voucher có thời hạn quá khứ | Ném `IllegalStateException` (`"Voucher đã hết hạn sử dụng"`) | **PASS** |
+| **TC_VOUCHER_EX_03** | `VoucherControllerTest.java` *(Dòng 89)* | `testOutOfUsageLimitVoucherThrowsException` | `assertThrows()` | 1 | Áp dụng voucher có số lượt còn lại `= 0` | Ném `IllegalStateException` (`"Mã voucher đã hết lượt sử dụng"`) | **PASS** |
+| **TC_VOUCHER_TIME_01** | `VoucherControllerTest.java` *(Dòng 107)* | `testBatchVoucherValidationWithinTimeout` | `@Timeout(2s)` | 1 | Quét kiểm tra 10.000 mã khuyến mãi | Hoàn thành dưới 2 giây | **PASS** |
+| **TC_AUTH_01** | `SampleControllerTest.java` *(Dòng 18)* | `testLoginSuccess` | `@Test` | 1 | `admin` / `123456` (`BUG-TEST-02`) | Trả về `true` | **PASS** |
+| **TC_AUTH_02** | `SampleControllerTest.java` *(Dòng 30)* | `testLoginEmptyPassword` | `@Test` | 1 | `admin` / `""` | Trả về `false` | **PASS** |
+
+---
+
+## 7. BẢNG ÁNH XẠ SELENIUM UI TESTNG (TUẦN 3 - TUẦN 4 - Y4 | 14 CA PASS)
+
+> *Điều phối bởi `testng.xml`, chạy tự động trên Chrome thật (local) và Chrome Headless (GitHub Actions) thông qua `mvn test -Ptestng` hoặc `mvn test -Dgroups=smoke`.*
+
+| Mã Ca | File Test & Tên Hàm | Page Object & Locator Chính | Groups & Thứ Tự | Dữ Liệu Thử | Kết Quả Kỳ Vọng (Expected) | Kết Quả |
+|:---|:---|:---|:---|:---|:---|:---:|
+| **UI_LOGIN_01** | `LoginTest.java` → `testAdminStaffLoginDataDriven` *(lượt 1)* | `LoginPage`: `By.name("username")`, `By.name("password")`, `button[@type='submit']` | `smoke`, `auth` (`@DataProvider`) | `admin` / `12345678` | Điều hướng thành công vào `/admin/dashboard` | **PASS** |
+| **UI_LOGIN_02** | `LoginTest.java` → `testAdminStaffLoginDataDriven` *(lượt 2)* | `LoginPage` | `smoke`, `auth` (`@DataProvider`) | `staff` / `12345678` | Điều hướng thành công vào `/pos` | **PASS** |
+| **UI_LOGIN_03** | `LoginTest.java` → `testAdminStaffLoginDataDriven` *(lượt 3)* | `LoginPage`: `.swal2-html-container` | `smoke`, `auth` (`@DataProvider`) | `admin` / `wrongPass` | Hiện popup SweetAlert2 chứa `"không chính xác"` | **PASS** |
+| **UI_LOGIN_04** | `LoginTest.java` → `testAdminStaffLoginDataDriven` *(lượt 4)* | `LoginPage`: `.swal2-html-container` | `smoke`, `auth` (`@DataProvider`) | `lockedUser` / `12345678` | Hiện popup chứa `"khóa tạm thời"` hoặc `"không chính xác"` | **PASS** |
+| **UI_LOGIN_05** | `LoginTest.java` → `testAdminStaffLoginDataDriven` *(lượt 5)* | `LoginPage`: `.swal2-html-container` | `smoke`, `auth` (`@DataProvider`) | `unknownAcc` / `12345678` | Hiện popup SweetAlert2 chứa `"không chính xác"` | **PASS** |
+| **UI_LOGIN_06** | `LoginTest.java` → `testCustomerPortalLoginSuccess` | `LoginPage` (`/customer/login`) | `smoke`, `auth` | `khach_vip@gmail.com` / `12345678` | Điều hướng thành công vào `/home` | **PASS** |
+| **UI_REG_01** | `RegisterTest.java` → `testRegisterValidationDataDriven` *(lượt 1)* | `RegisterPage`: `#tenKh`, `#soDienThoai`, `#email`, `#password`, `#confirmPassword`, `#dongYDieuKhoan` | `regression`, `auth` (`@DataProvider`) | SĐT 9 số `090123456` | Hiện cảnh báo `"10 đến 11 chữ số"` | **PASS** |
+| **UI_REG_02** | `RegisterTest.java` → `testRegisterValidationDataDriven` *(lượt 2)* | `RegisterPage`: `.swal2-html-container` | `regression`, `auth` (`@DataProvider`) | `Pass@1234` ≠ `Pass@9999` | Hiện cảnh báo `"không khớp"` | **PASS** |
+| **UI_REG_03** | `RegisterTest.java` → `testRegisterValidationDataDriven` *(lượt 3)* | `RegisterPage`: `.swal2-html-container` | `regression`, `auth` (`@DataProvider`) | Mật khẩu 6 ký tự `123456` | Hiện cảnh báo `"tối thiểu 8 ký tự"` | **PASS** |
+| **UI_REG_04** | `RegisterTest.java` → `testRegisterValidationDataDriven` *(lượt 4)* | `RegisterPage` (`/register`) | `regression`, `auth` (`@DataProvider`) | SĐT & Email duy nhất + `Pass@1234` | Đăng ký thành công, chuyển hướng sang `/verify-otp` | **PASS** |
+| **UI_CRUD_01** | `CrudTest.java` → `testAdminLoginAndViewProducts` | `LoginPage` + `ProductPage`: `#productTableBody`, `#productSearchInput` | `smoke`, `crud` *(Bước 1)* | Admin vào `/admin/sanpham` | Bảng có `>= 2` món và tìm thấy `"Trà Sữa Trân Châu Hoàng Gia"` | **PASS** |
+| **UI_CRUD_02** | `CrudTest.java` → `testCreateProductSuccess` | `ProductPage`: `a[href*='action=create']`, `#tenSp`, `#maDm`, `#size_active_1`, `#size_price_1` | `smoke`, `crud` *(dependsOn `View`)* | Món Matcha Auto giá `45.000đ`, `500ml` | Redirect `?msg=createsuccess`, toast `"thành công"`, hiện trong bảng | **PASS** |
+| **UI_CRUD_03** | `CrudTest.java` → `testSearchAndEditProduct` | `ProductPage`: `#productSearchInput`, `.btn-action-edit`, `#tenSp`, `#size_price_1` | `regression`, `crud` *(dependsOn `Create`)* | Đổi tên + giá `49.000đ` | Redirect `?msg=updatesuccess` và hiện tên mới trong bảng | **PASS** |
+| **UI_CRUD_04** | `CrudTest.java` → `testDeleteProduct` | `ProductPage`: `#productSearchInput`, `.btn-action-delete`, `.swal2-confirm` | `regression`, `crud` *(dependsOn `Edit`)* | Xóa món vừa sửa | Redirect `?msg=harddeletesuccess` và món biến mất khỏi bảng | **PASS** |
+
+---
+
+## 8. TỔNG HỢP KẾT QUẢ KIỂM THỬ TOÀN DỰ ÁN (TUẦN 1 - TUẦN 5)
+
+| Hạng Mục Kiểm Thử | Phạm Vi / Công Cụ | Tổng Số Ca | Đạt / Đã Sửa | Ghi Chú Chi Tiết |
+|:---|:---|:---:|:---:|:---|
+| **Kiểm thử Nghiệp vụ & Audit (Tuần 1–2)** | SQL, Backend, UI/UX, Security, Unit Test Audit | 27 | **17/19 Bug ID đã sửa** | 8 ca PASS ban đầu + 19 ca FAIL tương ứng 19 Bug ID (17 Bug ID đã vá triệt để, 2 Backlog: `BUG-CODE-06`, `BUG-UI-04`) |
+| **Unit Test Controller (Tuần 2 - Y3)** | JUnit 5 (`mvn test -Dtest=*ControllerTest`) | 83 | **83 / 83 PASS (100%)** | 5 class (`Auth: 26`, `Product: 25`, `Cart: 16`, `Voucher: 14`, `Sample: 2`) |
+| **Selenium UI Automation (Tuần 3–4 - Y4)** | Selenium 4 + POM + TestNG (`testng.xml`) | 14 | **14 / 14 PASS (100%)** | 3 class (`LoginTest: 6`, `RegisterTest: 4`, `CrudTest: 4`), hỗ trợ Headless CI & SlowMo Demo |
+| **TỔNG CỘNG TOÀN BỘ TEST SUITE** | **JUnit 5 + Selenium TestNG + Audit** | **124** | **97 / 97 Auto PASS** | Sẵn sàng chạy CI/CD GitHub Actions (`.github/workflows/test.yml`) |

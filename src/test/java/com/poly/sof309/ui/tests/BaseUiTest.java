@@ -1,12 +1,16 @@
 package com.poly.sof309.ui.tests;
 
+import com.poly.sof309.ui.pages.BasePage;
 import com.poly.sof309.ui.utils.DriverManager;
 import com.poly.sof309.ui.utils.TestWebServer;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.interactions.Actions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
+
+import java.time.Duration;
 
 /**
  * [Y4] Lớp cơ sở dùng chung cho toàn bộ kịch bản Selenium UI TestNG.
@@ -36,6 +40,10 @@ public abstract class BaseUiTest {
 
     @AfterMethod(alwaysRun = true)
     public void tearDownDriver() {
+        long slowMo = BasePage.getSlowMoMs();
+        if (driver != null && slowMo > 0) {
+            new Actions(driver).pause(Duration.ofMillis(slowMo * 2)).perform();
+        }
         DriverManager.quitDriver();
     }
 }

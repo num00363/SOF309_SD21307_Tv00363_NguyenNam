@@ -21,6 +21,7 @@ public class ProductPage extends BasePage {
     private final By productRows = By.cssSelector("#productTableBody .product-row");
     private final By btnCreateNew = By.cssSelector("a[href*='action=create']");
     private final By toastMessage = By.id("toastMessage");
+    private final By swalToastTitle = By.cssSelector(".swal2-title");
     private final By swalConfirmBtn = By.cssSelector(".swal2-confirm");
 
     // Biểu mẫu thêm / sửa sản phẩm (sanpham-form.jsp)
@@ -76,14 +77,19 @@ public class ProductPage extends BasePage {
 
     public void createProduct(String name, String categoryValue, int price, String volume, String description) {
         type(txtTenSp, name);
-        new Select(waitVisible(ddlCategory)).selectByValue(categoryValue);
+        WebElement catDropdown = waitVisible(ddlCategory);
+        scrollIntoView(catDropdown);
+        new Select(catDropdown).selectByValue(categoryValue);
         type(txtDisplayOrder, "1");
         type(txtDescription, description);
 
         WebElement sizeCheckbox = waitClickable(chkSizeM);
+        scrollIntoView(sizeCheckbox);
         if (!sizeCheckbox.isSelected()) {
             sizeCheckbox.click();
+            pauseForDemo();
         }
+        waitClickable(txtSizeMPrice);
         type(txtSizeMPrice, String.valueOf(price));
         type(txtSizeMVolume, volume);
         click(btnSubmitForm);
@@ -97,6 +103,7 @@ public class ProductPage extends BasePage {
 
     public void updateProductNameAndPrice(String newName, int newPrice) {
         type(txtTenSp, newName);
+        waitClickable(txtSizeMPrice);
         type(txtSizeMPrice, String.valueOf(newPrice));
         click(btnSubmitForm);
     }
@@ -108,6 +115,12 @@ public class ProductPage extends BasePage {
     }
 
     public String getToastText() {
-        return getText(toastMessage);
+        if (!driver.findElements(toastMessage).isEmpty()) {
+            String text = getText(toastMessage);
+            if (!text.isEmpty()) {
+                return text;
+            }
+        }
+        return getText(swalToastTitle);
     }
 }

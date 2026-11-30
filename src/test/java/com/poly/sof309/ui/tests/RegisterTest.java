@@ -1,6 +1,5 @@
 package com.poly.sof309.ui.tests;
 
-import com.poly.sof309.ui.pages.LoginPage;
 import com.poly.sof309.ui.pages.RegisterPage;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
@@ -10,17 +9,26 @@ import org.testng.annotations.Test;
  * =========================================================================
  * [Y4 - Tuần 3 & 4] KỊCH BẢN KIỂM THỬ ĐĂNG KÝ THÀNH VIÊN (POM + DATA-DRIVEN)
  * Phân nhóm: groups = {"regression", "auth"}
+ * Sinh SĐT & Email duy nhất theo thời gian cho ca hợp lệ để chạy lặp lại được
+ * nhiều lần trên cả SQL Server thật (Tomcat localhost:8080) lẫn TestWebServer.
  * =========================================================================
  */
 public class RegisterTest extends BaseUiTest {
 
     @DataProvider(name = "registerTestData")
     public Object[][] getRegisterData() {
+        String uniqueSuffix = String.valueOf(System.currentTimeMillis() % 100000000L);
+        while (uniqueSuffix.length() < 8) {
+            uniqueSuffix = "0" + uniqueSuffix;
+        }
+        String uniquePhone = "09" + uniqueSuffix;
+        String uniqueEmail = "nam_auto_" + uniqueSuffix + "@teapos.vn";
+
         return new Object[][] {
-                {"Nguyễn Văn A", "090123456",  "a1@teapos.vn",        "Pass@1234", "Pass@1234", false, "10 đến 11 chữ số"},
-                {"Nguyễn Văn B", "0912223344", "b2@teapos.vn",        "Pass@1234", "Pass@9999", false, "không khớp"},
-                {"Nguyễn Văn C", "0912223355", "c3@teapos.vn",        "123456",    "123456",    false, "tối thiểu 8 ký tự"},
-                {"Nguyễn Nam",   "0918889999", "nam_test@teapos.vn",  "Pass@1234", "Pass@1234", true,  "/customer/login"}
+                {"Nguyễn Văn A", "090123456",  "a1@teapos.vn", "Pass@1234", "Pass@1234", false, "10 đến 11 chữ số"},
+                {"Nguyễn Văn B", "0912223344", "b2@teapos.vn", "Pass@1234", "Pass@9999", false, "không khớp"},
+                {"Nguyễn Văn C", "0912223355", "c3@teapos.vn", "123456",    "123456",    false, "tối thiểu 8 ký tự"},
+                {"Nguyễn Nam",   uniquePhone,  uniqueEmail,    "Pass@1234", "Pass@1234", true,  "/verify-otp"}
         };
     }
 
@@ -38,10 +46,7 @@ public class RegisterTest extends BaseUiTest {
 
         if (expectedSuccess) {
             Assert.assertTrue(registerPage.waitUrlContains(expectedMarker),
-                    "Đăng ký thành công phải chuyển hướng sang trang đăng nhập khách hàng");
-            LoginPage loginPage = new LoginPage(driver);
-            Assert.assertTrue(loginPage.getSuccessMessage().contains("thành công"),
-                    "Trang đăng nhập phải hiển thị thông báo đăng ký thành công");
+                    "Đăng ký thành công phải chuyển hướng tới trang xác thực OTP (/verify-otp)");
         } else {
             Assert.assertTrue(registerPage.isAlertDisplayed(),
                     "Dữ liệu không hợp lệ phải hiển thị cảnh báo SweetAlert2");
