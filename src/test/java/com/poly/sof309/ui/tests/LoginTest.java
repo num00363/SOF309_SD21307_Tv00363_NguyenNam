@@ -8,10 +8,10 @@ import org.testng.annotations.Test;
 /**
  * =========================================================================
  * [Y4 - Tuần 3 & 4] KỊCH BẢN KIỂM THỬ ĐĂNG NHẬP VỚI SELENIUM POM + TESTNG
- * Áp dụng:
- *   - Page Object Model (LoginPage)
- *   - TestNG Groups (groups = {"smoke", "auth"})
- *   - Data-Driven Testing (@DataProvider)
+ * Danh sách mã Test Case (xem docs/TEST_CASES.md - Mục 7):
+ *   - UI_LOGIN_01..UI_LOGIN_05: testAdminStaffLoginDataDriven (@DataProvider)
+ *   - UI_LOGIN_06:               testCustomerPortalLoginSuccess
+ * Áp dụng: Page Object Model (LoginPage), Groups (smoke, auth), @DataProvider
  * =========================================================================
  */
 public class LoginTest extends BaseUiTest {
@@ -19,18 +19,19 @@ public class LoginTest extends BaseUiTest {
     @DataProvider(name = "loginAccounts")
     public Object[][] getLoginAccounts() {
         return new Object[][] {
-                {"admin",      "12345678", true,  "/admin/dashboard"},
-                {"staff",      "12345678", true,  "/pos"},
-                {"admin",      "wrongPass", false, "không chính xác"},
-                {"lockedUser", "12345678", false, "khóa tạm thời|không chính xác"},
-                {"unknownAcc", "12345678", false, "không chính xác"}
+                {"admin",      "12345678", true,  "/admin/dashboard"},             // UI_LOGIN_01
+                {"staff",      "12345678", true,  "/pos"},                         // UI_LOGIN_02
+                {"admin",      "wrongPass", false, "không chính xác"},             // UI_LOGIN_03
+                {"lockedUser", "12345678", false, "khóa tạm thời|không chính xác"},// UI_LOGIN_04
+                {"unknownAcc", "12345678", false, "không chính xác"}               // UI_LOGIN_05
         };
     }
 
+    // [UI_LOGIN_01 .. UI_LOGIN_05]
     @Test(
             dataProvider = "loginAccounts",
             groups = {"smoke", "auth"},
-            description = "Kiểm thử đăng nhập Admin/Staff bằng @DataProvider với nhiều bộ tài khoản"
+            description = "UI_LOGIN_01..05: Kiểm thử đăng nhập Admin/Staff bằng @DataProvider với nhiều bộ tài khoản"
     )
     public void testAdminStaffLoginDataDriven(String username, String password,
                                               boolean expectedSuccess, String expectedMarker) {
@@ -57,9 +58,10 @@ public class LoginTest extends BaseUiTest {
         }
     }
 
+    // [UI_LOGIN_06]
     @Test(
             groups = {"smoke", "auth"},
-            description = "Kiểm thử đăng nhập Portal Khách hàng VIP thành công"
+            description = "UI_LOGIN_06: Kiểm thử đăng nhập Portal Khách hàng VIP thành công"
     )
     public void testCustomerPortalLoginSuccess() {
         LoginPage loginPage = new LoginPage(driver);

@@ -6,7 +6,7 @@ import org.openqa.selenium.WebElement;
 
 /**
  * =========================================================================
- * [Y4 - Tuần 3] PAGE OBJECT MODEL (POM) CHO MÀN HÌNH ĐĂNG KÝ THÀNH VIÊN
+ * [Y4 - Tuần 3 & Y6 Refactor] PAGE OBJECT MODEL (POM) CHO MÀN HÌNH ĐĂNG KÝ
  * Locator khớp chính xác với views/auth/register.jsp (/register).
  * =========================================================================
  */
@@ -19,9 +19,6 @@ public class RegisterPage extends BasePage {
     private final By txtConfirmPassword = By.id("confirmPassword");
     private final By chkTerms = By.id("dongYDieuKhoan");
     private final By btnRegister = By.xpath("//button[@type='submit']");
-    private final By swalTitle = By.cssSelector(".swal2-title");
-    private final By swalMessage = By.cssSelector(".swal2-html-container");
-    private final By swalConfirmBtn = By.cssSelector(".swal2-confirm");
 
     public RegisterPage(WebDriver driver) {
         super(driver);
@@ -41,25 +38,27 @@ public class RegisterPage extends BasePage {
         type(txtConfirmPassword, confirmPassword);
 
         WebElement termsCheckbox = waitClickable(chkTerms);
+        scrollIntoView(termsCheckbox);
         if (agreeTerms && !termsCheckbox.isSelected()) {
             termsCheckbox.click();
+            pauseForDemo();
         }
         click(btnRegister);
     }
 
     public boolean isAlertDisplayed() {
-        return isDisplayed(swalMessage);
+        return isSwalMessageDisplayed();
     }
 
     public String getAlertTitle() {
-        return getText(swalTitle);
+        return getSwalTitle();
     }
 
     public String getAlertMessage() {
-        return getText(swalMessage);
+        return getSwalMessage();
     }
 
     public void dismissAlert() {
-        click(swalConfirmBtn);
+        clickSwalConfirm();
     }
 }

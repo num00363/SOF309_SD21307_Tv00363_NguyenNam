@@ -201,6 +201,16 @@
 
 ---
 
+### GIAI ĐOẠN 12: HOÀN THIỆN TUẦN 6 - AI CODE REVIEW, HỒ SƠ ĐIỂM A, SLIDE & ĐÓNG GÓI (NGÀY 07/12/2026)
+
+- **Nhiệm vụ:**
+  1. **AI Code Review & Refactor POM:** Gom Locator SweetAlert2 dùng chung (`SWAL_TITLE`, `SWAL_MESSAGE`, `SWAL_CONFIRM`) và helper `isSwalMessageDisplayed()`, `getSwalTitle()`, `getSwalMessage()`, `clickSwalConfirm()` về `BasePage.java`; tách `productRowActionLocator()` trong `ProductPage.java` để loại bỏ XPath trùng lặp; bổ sung cột File & Dòng trong IntelliJ cho toàn bộ 124 ca trong `docs/TEST_CASES.md`.
+  2. **Hoàn thiện đủ 6/6 file Nhật ký AI (Y6 - Điểm A):** Tạo `docs/ai-logs/06_code_review_ai.md`.
+  3. **Soạn Slide thuyết trình bảo vệ (10 Slides):** Tạo `docs/SLIDE_BAO_VE_SOF309.md` kèm tệp trình chiếu `TV00363_NguyenNam_SOF309_Slide_BaoVe.pptx` và kịch bản trả lời vấn đáp 3 phút.
+  4. **Đóng gói bài nộp:** Xuất tệp nén `TV00363_NguyenNam_SOF309_Assignment.zip` và đồng bộ toàn bộ mã nguồn lên GitHub `main`.
+
+---
+
 ## 3. TỔNG KẾT TRẠNG THÁI DỰ ÁN
 
 - **Chất lượng mã nguồn:** Ổn định, phân tầng rõ ràng, tuân thủ mô hình MVC (Model - View - Controller).

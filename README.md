@@ -29,18 +29,19 @@ flowchart LR
 | **Tuần 3**<br>*(16/11 - 22/11)*<br>**Gặp Buổi 3** | • Thiết kế khung **Selenium Page Object Model (POM)** (**Y4 - P1**).<br>• Xây dựng các Page Classes (`BasePage`, `LoginPage`, `RegisterPage`, `ProductPage`).<br>• Sử dụng `WebDriverWait` xử lý bất đồng bộ, tương tác DOM. | • Thư mục `src/test/java/com/poly/sof309/ui/pages/` & `ui/utils/`.<br>• Kịch bản Selenium mở Chrome chạy mượt mà ở local. | ✅ **Đã hoàn thành**<br>**Chủ Nhật (22/11)** — Kịch bản Selenium POM sẵn sàng. |
 | **Tuần 4**<br>*(23/11 - 29/11)*<br>**Gặp Buổi 4** | • Nâng cấp **TestNG Framework** chuyên nghiệp (**Y4 - P2**).<br>• Gắn nhãn **`groups = "smoke"`** / `"regression"` và ràng buộc `dependsOnMethods`.<br>• **`@DataProvider`** tự động test lặp nhiều tài khoản.<br>• **`ITestListener`** tự động chụp ảnh màn hình khi test fail. | • File cấu hình `testng.xml`, `TestListener.java`.<br>• Bộ TestNG `LoginTest`, `RegisterTest`, `CrudTest` + `screenshots/`.<br>• File `docs/ai-logs/03_selenium_pom_ai.md`. | ✅ **Đã hoàn thành**<br>**Chủ Nhật (29/11)** — TestNG & Data-Driven chạy Pass 100%. |
 | **Tuần 5**<br>*(30/11 - 06/12)*<br>**Gặp Buổi 5** | • Cấu hình CI/CD với **GitHub Actions** (`.github/workflows/test.yml`) (**Xong Y5**).<br>• Chạy test chế độ Chrome Headless trên Ubuntu.<br>• Upload báo cáo kiểm thử & ảnh chụp lỗi lên tab **Artifacts**.<br>• Đưa stack trace lỗi cho AI phân tích debug (Y6). | • Tab **Actions** trên GitHub chạy JUnit 5 + TestNG Headless.<br>• Artifact `test-execution-results` (`surefire-reports/` & `screenshots/`).<br>• File `docs/ai-logs/04_debug_logs_ai.md` & `05_github_actions_ai.md`. | ✅ **Đã hoàn thành**<br>**Chủ Nhật (06/12)** — Sẵn sàng chạy GitHub Actions Xanh. |
-| **Tuần 6**<br>*(07/12)*<br>**Gặp Buổi 6 (Tổng kết)** | • Nhờ AI code review và tối ưu mã nguồn test (Y6).<br>• Rà soát đủ các file trong thư mục `docs/ai-logs/` để **đạt điểm A**.<br>• Chuẩn bị Slide thuyết trình bảo vệ (PowerPoint/PDF). | • Đầy đủ 6 file trong `docs/ai-logs/`.<br>• File nén `.zip` nộp bài lưu trữ.<br>• Slide thuyết trình sẵn sàng bảo vệ. | ⏳ **Sắp tới**<br>**Thứ 4 (09/12)** — Nộp file zip và Slide bảo vệ. |
+| **Tuần 6**<br>*(07/12)*<br>**Gặp Buổi 6 (Tổng kết)** | • Nhờ AI code review và tối ưu mã nguồn test (Y6).<br>• Rà soát đủ các file trong thư mục `docs/ai-logs/` để **đạt điểm A**.<br>• Chuẩn bị Slide thuyết trình bảo vệ (PowerPoint/PDF). | • Đầy đủ 6/6 file trong `docs/ai-logs/` (`06_code_review_ai.md`).<br>• File nén `.zip` nộp bài lưu trữ (`TV00363_NguyenNam_SOF309_Assignment.zip`).<br>• Slide thuyết trình sẵn sàng bảo vệ (`SLIDE_BAO_VE_SOF309.md` / `.pptx`). | ✅ **Đã hoàn thành**<br>**Thứ 4 (09/12)** — Sẵn sàng nộp file zip và Slide bảo vệ. |
 | **Tuần 7**<br>*(11/12, 14/12, 16/12)* | **BẢO VỆ ASSIGNMENT CHÍNH THỨC TRƯỚC GIẢNG VIÊN** | • Thuyết trình Slide (3 phút).<br>• Demo test chạy tự động (3 phút).<br>• Vấn đáp trực tiếp với Giảng viên. | ⏳ **Bảo vệ tại lớp** |
 
 ---
 
-## 🏆 BÁO CÁO NGHIỆM THU CHI TIẾT CÁ NHÂN (TUẦN 1 - TUẦN 5)
+## 🏆 BÁO CÁO NGHIỆM THU CHI TIẾT CÁ NHÂN (TUẦN 1 - TUẦN 6)
 
-- **Tuần 1 (Y1 & Y2):** Đã tích hợp toàn bộ Web TEA POS vào `src/main/`, biên soạn [SPECIFICATIONS.md](./docs/SPECIFICATIONS.md), [TEST_PLAN.md](./docs/TEST_PLAN.md), [TEST_CASES.md](./docs/TEST_CASES.md) (27 kịch bản kiểm thử kèm cột truy vết file/dòng lỗi/vai trò/cách fix), [BUG_REPORT.md](./docs/BUG_REPORT.md), [FIXED_BUGS.md](./docs/FIXED_BUGS.md) (15/15 bug đã sửa, 2 hạng mục Backlog), [CSDL.sql](./CSDL.sql), [ACTIVITY_LOG.md](./docs/ACTIVITY_LOG.md) và [01_test_design_ai.md](./docs/ai-logs/01_test_design_ai.md).
+- **Tuần 1 (Y1 & Y2):** Đã tích hợp toàn bộ Web TEA POS vào `src/main/`, biên soạn [SPECIFICATIONS.md](./docs/SPECIFICATIONS.md) (kèm bảng Locator UI), [TEST_PLAN.md](./docs/TEST_PLAN.md), [TEST_CASES.md](./docs/TEST_CASES.md) (27 ca nghiệp vụ + 83 Unit Test + 14 UI Test kèm cột File & Dòng trong IntelliJ), [BUG_REPORT.md](./docs/BUG_REPORT.md), [FIXED_BUGS.md](./docs/FIXED_BUGS.md) (17/19 Bug ID đã sửa, 2 hạng mục Backlog), [CSDL.sql](./CSDL.sql), [ACTIVITY_LOG.md](./docs/ACTIVITY_LOG.md) và [01_test_design_ai.md](./docs/ai-logs/01_test_design_ai.md).
 - **Tuần 2 (Y3):** Đã hoàn thiện 5 class Unit Test JUnit 5 trong `src/test/java/com/poly/sof309/controllers/` (`AuthControllerTest`, `ProductControllerTest`, `CartControllerTest`, `VoucherControllerTest`, `SampleControllerTest`) áp dụng `@ParameterizedTest`, `assertThrows()`, `@Timeout`; lệnh `mvn test -Dtest=*ControllerTest` đạt **83/83 Pass**; nhật ký AI tại [02_junit_script_ai.md](./docs/ai-logs/02_junit_script_ai.md).
 - **Tuần 3 (Y4 - P1):** Đã xây dựng khung Selenium Page Object Model chuẩn trong `src/test/java/com/poly/sof309/ui/pages/` (`BasePage`, `LoginPage`, `RegisterPage`, `ProductPage`) và `ui/utils/` (`DriverManager`, `TestWebServer`), sử dụng hoàn toàn `WebDriverWait`.
-- **Tuần 4 (Y4 - P2):** Đã nâng cấp lên TestNG (`testng.xml`), phân nhóm `groups = "smoke"` / `"regression"`, ràng buộc `dependsOnMethods` (`CrudTest`: View → Create → Edit → Delete), kiểm thử lặp `@DataProvider` (`LoginTest`, `RegisterTest`), tự động chụp ảnh lỗi `ITestListener` (`TestListener.java` → `screenshots/`), nhật ký AI tại [03_selenium_pom_ai.md](./docs/ai-logs/03_selenium_pom_ai.md).
+- **Tuần 4 (Y4 - P2):** Đã nâng cấp lên TestNG (`testng.xml`), phân nhóm `groups = "smoke"` / `"regression"`, ràng buộc `dependsOnMethods` (`CrudTest`: View → Create → Edit → Delete), kiểm thử lặp `@DataProvider` (`LoginTest`, `RegisterTest`), tự động chụp ảnh lỗi `ITestListener` (`TestListener.java` → `screenshots/`), đạt **14/14 Pass**; nhật ký AI tại [03_selenium_pom_ai.md](./docs/ai-logs/03_selenium_pom_ai.md).
 - **Tuần 5 (Y5 & Y6):** Đã cấu hình `.github/workflows/test.yml` chạy JUnit 5 + Selenium TestNG Headless Chrome trên Ubuntu (`CI=true`), upload `target/surefire-reports/` & `screenshots/` lên Artifacts; lưu nhật ký debug & CI/CD tại [04_debug_logs_ai.md](./docs/ai-logs/04_debug_logs_ai.md) và [05_github_actions_ai.md](./docs/ai-logs/05_github_actions_ai.md).
+- **Tuần 6 (Y6 - Điểm A):** Đã thực hiện AI Code Review & Refactor POM (`BasePage`, `LoginPage`, `RegisterPage`, `ProductPage`), hoàn tất đủ **6/6 file minh chứng AI** với [06_code_review_ai.md](./docs/ai-logs/06_code_review_ai.md), chuẩn bị kịch bản & Slide thuyết trình tại [SLIDE_BAO_VE_SOF309.md](./docs/SLIDE_BAO_VE_SOF309.md) (kèm `.pptx`) và đóng gói `.zip` sẵn sàng bảo vệ Tuần 7.
 
 ---
 
@@ -126,17 +127,19 @@ SOF309_SD21307_Tv00363_NguyenNam/
 │   ├── HUONG_DAN_CHI_TIET_6_TUAN.md     # Cẩm nang hướng dẫn chi tiết từng tuần
 │   ├── SPECIFICATIONS.md                # [Y1] Đặc tả nghiệp vụ Web TEA POS
 │   ├── TEST_PLAN.md                     # [Y2] Kế hoạch kiểm thử (IEEE 829)
-│   ├── TEST_CASES.md                    # [Y2] Bộ 27 kịch bản Test Case kèm truy vết sửa lỗi
-│   ├── BUG_REPORT.md                    # Báo cáo 17 lỗi & bảng truy vết chi tiết
-│   ├── FIXED_BUGS.md                    # Báo cáo sửa lỗi chi tiết Before/After
+│   ├── TEST_CASES.md                    # [Y2-Y4] Bộ 124 Test Case kèm file & dòng IntelliJ
+│   ├── BUG_REPORT.md                    # Báo cáo 19 lỗi & bảng truy vết chi tiết
+│   ├── FIXED_BUGS.md                    # Báo cáo 17 lỗi đã sửa
 │   ├── ACTIVITY_LOG.md                  # Nhật ký hoạt động SDLC
-│   └── ai-logs/                         # [Y6] Minh chứng tương tác AI (Điểm A)
+│   ├── SLIDE_BAO_VE_SOF309.md           # [Tuần 6] Nội dung 10 Slide & Kịch bản bảo vệ
+│   └── ai-logs/                         # [Y6] Minh chứng tương tác AI (Điểm A - 6/6)
 │       ├── README.md
 │       ├── 01_test_design_ai.md
 │       ├── 02_junit_script_ai.md
 │       ├── 03_selenium_pom_ai.md
 │       ├── 04_debug_logs_ai.md
-│       └── 05_github_actions_ai.md
+│       ├── 05_github_actions_ai.md
+│       └── 06_code_review_ai.md
 ├── src/
 │   ├── main/                            # [Y1] Mã nguồn Web TEA POS (Java Servlet, JSP, Resources)
 │   │   ├── java/

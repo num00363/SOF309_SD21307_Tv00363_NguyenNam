@@ -9,6 +9,8 @@ import static org.junit.jupiter.api.Assertions.*;
  * [Y3] FILE TEST MẪU BẰNG JUNIT 5 CHO CONTROLLER
  * Sinh viên tham khảo file này để viết unit test cho các hàm trong Controller/Service
  * dựa theo bộ Test Case đã thiết kế ở Y2 (trong file docs/TEST_CASES.md).
+ * Danh sách mã Test Case (xem docs/TEST_CASES.md - Mục 6):
+ *   - TC_AUTH_01 | TC_AUTH_02 | Liên kết báo cáo: TC-UNIT-02 (BUG-TEST-02)
  * =========================================================================
  */
 public class SampleControllerTest {

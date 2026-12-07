@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * =========================================================================
- * [Y4 - Tuần 3] PAGE OBJECT MODEL (POM) CHO QUẢN LÝ SẢN PHẨM ADMIN
+ * [Y4 - Tuần 3 & Y6 Refactor] PAGE OBJECT MODEL (POM) CHO QUẢN LÝ SẢN PHẨM
  * Locator khớp chính xác với views/admin/san_pham.jsp và views/admin/sanpham-form.jsp.
  * =========================================================================
  */
@@ -21,8 +21,6 @@ public class ProductPage extends BasePage {
     private final By productRows = By.cssSelector("#productTableBody .product-row");
     private final By btnCreateNew = By.cssSelector("a[href*='action=create']");
     private final By toastMessage = By.id("toastMessage");
-    private final By swalToastTitle = By.cssSelector(".swal2-title");
-    private final By swalConfirmBtn = By.cssSelector(".swal2-confirm");
 
     // Biểu mẫu thêm / sửa sản phẩm (sanpham-form.jsp)
     private final By txtTenSp = By.id("tenSp");
@@ -36,6 +34,10 @@ public class ProductPage extends BasePage {
 
     public ProductPage(WebDriver driver) {
         super(driver);
+    }
+
+    private By productRowActionLocator(String productName, String actionSubXpath) {
+        return By.xpath("//tr[contains(@class,'product-row') and contains(.,'" + productName + "')]" + actionSubXpath);
     }
 
     public void openList(String baseUrl) {
@@ -96,8 +98,7 @@ public class ProductPage extends BasePage {
     }
 
     public void clickEditProduct(String productName) {
-        By editLink = By.xpath("//tr[contains(@class,'product-row') and contains(.,'" + productName + "')]//a[contains(@class,'btn-action-edit')]");
-        click(editLink);
+        click(productRowActionLocator(productName, "//a[contains(@class,'btn-action-edit')]"));
         waitVisible(txtTenSp);
     }
 
@@ -109,9 +110,8 @@ public class ProductPage extends BasePage {
     }
 
     public void deleteProduct(String productName) {
-        By deleteBtn = By.xpath("//tr[contains(@class,'product-row') and contains(.,'" + productName + "')]//button[contains(@class,'btn-action-delete')]");
-        click(deleteBtn);
-        click(swalConfirmBtn);
+        click(productRowActionLocator(productName, "//button[contains(@class,'btn-action-delete')]"));
+        clickSwalConfirm();
     }
 
     public String getToastText() {
@@ -121,6 +121,6 @@ public class ProductPage extends BasePage {
                 return text;
             }
         }
-        return getText(swalToastTitle);
+        return getSwalTitle();
     }
 }

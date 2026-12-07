@@ -8,10 +8,11 @@ import org.testng.annotations.Test;
 /**
  * =========================================================================
  * [Y4 - Tuần 3 & 4] KỊCH BẢN KIỂM THỬ CRUD SẢN PHẨM ADMIN (POM + TESTNG)
- * Áp dụng:
- *   - Page Object Model (LoginPage, ProductPage)
- *   - TestNG Groups ("smoke", "regression", "crud")
- *   - Phụ thuộc thứ tự nghiệp vụ: dependsOnMethods (View -> Create -> Edit -> Delete)
+ * Danh sách mã Test Case (xem docs/TEST_CASES.md - Mục 7):
+ *   - UI_CRUD_01: testAdminLoginAndViewProducts (smoke)
+ *   - UI_CRUD_02: testCreateProductSuccess      (smoke, dependsOn UI_CRUD_01)
+ *   - UI_CRUD_03: testSearchAndEditProduct      (regression, dependsOn UI_CRUD_02)
+ *   - UI_CRUD_04: testDeleteProduct             (regression, dependsOn UI_CRUD_03)
  * Tương thích cả phân trang 10 dòng/trang trên Tomcat thật lẫn TestWebServer.
  * =========================================================================
  */
@@ -33,9 +34,10 @@ public class CrudTest extends BaseUiTest {
         return productPage;
     }
 
+    // [UI_CRUD_01]
     @Test(
             groups = {"smoke", "crud"},
-            description = "Admin đăng nhập và xem danh sách sản phẩm TEA POS"
+            description = "UI_CRUD_01: Admin đăng nhập và xem danh sách sản phẩm TEA POS"
     )
     public void testAdminLoginAndViewProducts() {
         ProductPage productPage = loginAsAdminAndOpenProductList();
@@ -46,10 +48,11 @@ public class CrudTest extends BaseUiTest {
                 "Sản phẩm mẫu Trà Sữa Trân Châu Hoàng Gia phải hiển thị khi tra cứu");
     }
 
+    // [UI_CRUD_02]
     @Test(
             groups = {"smoke", "crud"},
             dependsOnMethods = {"testAdminLoginAndViewProducts"},
-            description = "Thêm mới một sản phẩm đồ uống hợp lệ và xác nhận hiển thị trong danh sách"
+            description = "UI_CRUD_02: Thêm mới một sản phẩm đồ uống hợp lệ và xác nhận hiển thị trong danh sách"
     )
     public void testCreateProductSuccess() {
         ProductPage productPage = loginAsAdminAndOpenProductList();
@@ -65,10 +68,11 @@ public class CrudTest extends BaseUiTest {
                 "Sản phẩm vừa tạo phải xuất hiện trong bảng dữ liệu");
     }
 
+    // [UI_CRUD_03]
     @Test(
             groups = {"regression", "crud"},
             dependsOnMethods = {"testCreateProductSuccess"},
-            description = "Tìm kiếm sản phẩm vừa tạo và cập nhật tên + giá bán"
+            description = "UI_CRUD_03: Tìm kiếm sản phẩm vừa tạo và cập nhật tên + giá bán"
     )
     public void testSearchAndEditProduct() {
         ProductPage productPage = loginAsAdminAndOpenProductList();
@@ -86,10 +90,11 @@ public class CrudTest extends BaseUiTest {
                 "Tên sản phẩm sau khi cập nhật phải hiển thị trên bảng");
     }
 
+    // [UI_CRUD_04]
     @Test(
             groups = {"regression", "crud"},
             dependsOnMethods = {"testSearchAndEditProduct"},
-            description = "Xóa sản phẩm đã kiểm thử và xác nhận biến mất khỏi danh sách"
+            description = "UI_CRUD_04: Xóa sản phẩm đã kiểm thử và xác nhận biến mất khỏi danh sách"
     )
     public void testDeleteProduct() {
         ProductPage productPage = loginAsAdminAndOpenProductList();

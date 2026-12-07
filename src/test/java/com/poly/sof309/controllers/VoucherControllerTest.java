@@ -19,6 +19,8 @@ import static org.junit.jupiter.api.Assertions.*;
  *   1. Parameterized Test (@ParameterizedTest + @CsvSource) - Kế thừa Lab 2
  *   2. Exception Testing (assertThrows) - Kế thừa Lab 3
  *   3. Timeout Testing (@Timeout) - Kế thừa Lab 3
+ * Danh sách mã Test Case (xem docs/TEST_CASES.md - Mục 6):
+ *   - TC_VOUCHER_VAL_01..02 | TC_VOUCHER_EX_01..03 | TC_VOUCHER_TIME_01
  * =========================================================================
  */
 @DisplayName("Kiểm thử Phân hệ Voucher Khuyến mãi (VoucherController & Service)")

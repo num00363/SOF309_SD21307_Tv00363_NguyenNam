@@ -11,12 +11,15 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 /**
- * [Y4 - Tuần 3] Lớp nền tảng Page Object Model (BasePage).
+ * [Y4 & Y6] Lớp nền tảng Page Object Model (BasePage).
  * Quản lý WebDriverWait tường minh (Explicit Wait) cho mọi thao tác DOM,
- * tuyệt đối không dùng Thread.sleep().
- * Hỗ trợ -DslowMoMs=700 để chạy Demo chậm quan sát trên Chrome local.
+ * tập trung hóa SweetAlert2 Locators dùng chung và hỗ trợ Demo SlowMo (-DslowMoMs).
  */
 public abstract class BasePage {
+    protected static final By SWAL_TITLE = By.cssSelector(".swal2-title");
+    protected static final By SWAL_MESSAGE = By.cssSelector(".swal2-html-container");
+    protected static final By SWAL_CONFIRM = By.cssSelector(".swal2-confirm");
+
     protected final WebDriver driver;
     protected final WebDriverWait wait;
 
@@ -83,6 +86,22 @@ public abstract class BasePage {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    protected boolean isSwalMessageDisplayed() {
+        return isDisplayed(SWAL_MESSAGE);
+    }
+
+    protected String getSwalTitle() {
+        return getText(SWAL_TITLE);
+    }
+
+    protected String getSwalMessage() {
+        return getText(SWAL_MESSAGE);
+    }
+
+    protected void clickSwalConfirm() {
+        click(SWAL_CONFIRM);
     }
 
     public boolean waitUrlContains(String fragment) {
