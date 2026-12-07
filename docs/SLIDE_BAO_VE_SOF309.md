@@ -36,6 +36,12 @@
   - **14 ca Selenium UI TestNG:** Phủ Login, Register, Admin Product CRUD.
   - **Đặc biệt:** Có bảng ánh xạ **100% số file + số dòng trong IntelliJ** và **bảng Locator giao diện** trong `SPECIFICATIONS.md`.
 
+| Báo Cáo / Trình Bày | JUnit | TestNG | Selenium |
+| :--- | :--- | :--- | :--- |
+| **Testcase** | **83 ca** (`TC_AUTH_*`, `TC_PROD_*`, `TC_CART_*`, `TC_VOUCHER_*`, `TC_AUTH_01..02`) | **14 ca** (`smoke`: 8 ca `UI_LOGIN_01..06`, `UI_CRUD_01..02`; `regression`: 6 ca `UI_REG_01..04`, `UI_CRUD_03..04`; `@DataProvider`, `dependsOnMethods`) | **14 kịch bản UI Chrome** (Đăng nhập Admin/Staff/Customer, Đăng ký biên, CRUD Sản phẩm View → Create → Edit → Delete) |
+| **Các class đã code** | **5 class** (`src/test/java/com/poly/sof309/controllers/`): `AuthControllerTest.java` (26), `ProductControllerTest.java` (25), `CartControllerTest.java` (16), `VoucherControllerTest.java` (14), `SampleControllerTest.java` (2) | **5 class + `testng.xml`** (`src/test/java/com/poly/sof309/ui/`): `BaseUiTest.java`, `LoginTest.java`, `RegisterTest.java`, `CrudTest.java`, `TestListener.java` | **6 class POM & hạ tầng** (`ui/pages/` & `ui/utils/`): `BasePage.java`, `LoginPage.java`, `RegisterPage.java`, `ProductPage.java`, `DriverManager.java`, `TestWebServer.java` |
+| **Kết Quả** | **83/83 PASS (100%)** (`mvn test -Dtest=*ControllerTest` → `BUILD SUCCESS`) | **14/14 PASS (100%)** (`Smoke: 8/8`, `Full: 14/14`, tự chụp ảnh lỗi vào `screenshots/`) | **14/14 PASS (100%)** (chạy ổn định cả Chrome UI & Headless CI/CD, 0 `Thread.sleep()`) |
+
 ### Slide 4: Kết Quả Phát Hiện & Vá Lỗi Hệ Thống (17/19 Bug ID Đã Fix)
 - **CRITICAL (5/5 đã fix):**
   - `BUG-SQL-01`: Lệch tên DB (`QuanLyQuanCafehetcuu1` → `QuanLyQuanCafehetcuu`).

@@ -41,7 +41,17 @@ flowchart LR
 - **Tuần 3 (Y4 - P1):** Đã xây dựng khung Selenium Page Object Model chuẩn trong `src/test/java/com/poly/sof309/ui/pages/` (`BasePage`, `LoginPage`, `RegisterPage`, `ProductPage`) và `ui/utils/` (`DriverManager`, `TestWebServer`), sử dụng hoàn toàn `WebDriverWait`.
 - **Tuần 4 (Y4 - P2):** Đã nâng cấp lên TestNG (`testng.xml`), phân nhóm `groups = "smoke"` / `"regression"`, ràng buộc `dependsOnMethods` (`CrudTest`: View → Create → Edit → Delete), kiểm thử lặp `@DataProvider` (`LoginTest`, `RegisterTest`), tự động chụp ảnh lỗi `ITestListener` (`TestListener.java` → `screenshots/`), đạt **14/14 Pass**; nhật ký AI tại [03_selenium_pom_ai.md](./docs/ai-logs/03_selenium_pom_ai.md).
 - **Tuần 5 (Y5 & Y6):** Đã cấu hình `.github/workflows/test.yml` chạy JUnit 5 + Selenium TestNG Headless Chrome trên Ubuntu (`CI=true`), upload `target/surefire-reports/` & `screenshots/` lên Artifacts; lưu nhật ký debug & CI/CD tại [04_debug_logs_ai.md](./docs/ai-logs/04_debug_logs_ai.md) và [05_github_actions_ai.md](./docs/ai-logs/05_github_actions_ai.md).
-- **Tuần 6 (Y6 - Điểm A):** Đã thực hiện AI Code Review & Refactor POM (`BasePage`, `LoginPage`, `RegisterPage`, `ProductPage`), hoàn tất đủ **6/6 file minh chứng AI** với [06_code_review_ai.md](./docs/ai-logs/06_code_review_ai.md), chuẩn bị kịch bản & Slide thuyết trình tại [SLIDE_BAO_VE_SOF309.md](./docs/SLIDE_BAO_VE_SOF309.md) (kèm `.pptx`) và đóng gói `.zip` sẵn sàng bảo vệ Tuần 7.
+- **Tuần 6 (Y6 - Điểm A):** Đã thực hiện AI Code Review & Refactor POM (`BasePage`, `LoginPage`, `RegisterPage`, `ProductPage`), hoàn tất đủ **6/6 file minh chứng AI** với [06_code_review_ai.md](./docs/ai-logs/06_code_review_ai.md), chuẩn bị kịch bản & Slide thuyết trình tại [SLIDE_BAO_VE_SOF309.md](./docs/SLIDE_BAO_VE_SOF309.md) (kèm `.pptx`), tổng hợp bảng đối chiếu tại [BAO_CAO_TONG_HOP_KIEM_THU.md](./docs/BAO_CAO_TONG_HOP_KIEM_THU.md) và đóng gói `.zip` sẵn sàng bảo vệ Tuần 7.
+
+### 📊 Bảng Tổng Hợp Kết Quả Kiểm Thử (JUnit - TestNG - Selenium)
+
+| Báo Cáo / Trình Bày | JUnit | TestNG | Selenium |
+| :--- | :--- | :--- | :--- |
+| **Testcase** | **83 ca** (`TC_AUTH_*`, `TC_PROD_*`, `TC_CART_*`, `TC_VOUCHER_*`, `TC_AUTH_01..02`) | **14 ca** (`smoke`: 8 ca `UI_LOGIN_01..06`, `UI_CRUD_01..02`; `regression`: 6 ca `UI_REG_01..04`, `UI_CRUD_03..04`; `@DataProvider`, `dependsOnMethods`) | **14 kịch bản UI Chrome** (Đăng nhập Admin/Staff/Customer, Đăng ký biên, CRUD Sản phẩm View → Create → Edit → Delete) |
+| **Các class đã code** | **5 class** (`src/test/java/com/poly/sof309/controllers/`): `AuthControllerTest.java` (26), `ProductControllerTest.java` (25), `CartControllerTest.java` (16), `VoucherControllerTest.java` (14), `SampleControllerTest.java` (2) | **5 class + `testng.xml`** (`src/test/java/com/poly/sof309/ui/`): `BaseUiTest.java`, `LoginTest.java`, `RegisterTest.java`, `CrudTest.java`, `TestListener.java` | **6 class POM & hạ tầng** (`ui/pages/` & `ui/utils/`): `BasePage.java`, `LoginPage.java`, `RegisterPage.java`, `ProductPage.java`, `DriverManager.java`, `TestWebServer.java` |
+| **Kết Quả** | **83/83 PASS (100%)** (`mvn test -Dtest=*ControllerTest` → `BUILD SUCCESS`) | **14/14 PASS (100%)** (`Smoke: 8/8`, `Full: 14/14`, tự chụp ảnh lỗi vào `screenshots/`) | **14/14 PASS (100%)** (chạy ổn định cả Chrome UI & Headless CI/CD, 0 `Thread.sleep()`) |
+
+> Chi tiết đầy đủ từng class và lệnh chạy xem tại [BAO_CAO_TONG_HOP_KIEM_THU.md](./docs/BAO_CAO_TONG_HOP_KIEM_THU.md).
 
 ---
 
@@ -132,6 +142,7 @@ SOF309_SD21307_Tv00363_NguyenNam/
 │   ├── FIXED_BUGS.md                    # Báo cáo 17 lỗi đã sửa
 │   ├── ACTIVITY_LOG.md                  # Nhật ký hoạt động SDLC
 │   ├── SLIDE_BAO_VE_SOF309.md           # [Tuần 6] Nội dung 10 Slide & Kịch bản bảo vệ
+│   ├── BAO_CAO_TONG_HOP_KIEM_THU.md     # Bảng tổng hợp báo cáo JUnit / TestNG / Selenium
 │   └── ai-logs/                         # [Y6] Minh chứng tương tác AI (Điểm A - 6/6)
 │       ├── README.md
 │       ├── 01_test_design_ai.md
